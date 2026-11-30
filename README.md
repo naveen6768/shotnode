@@ -48,6 +48,17 @@ files, backs up the prior site, and verifies the blog and existing API before
 completing. Live sites: https://shotnode.pro/ and https://staging.shotnode.pro/.
 Account setup is in the Android repo guide [`../neo_cut_studio/docs/SETUP_FULL_STACK.md`](../neo_cut_studio/docs/SETUP_FULL_STACK.md).
 
+### Android App Links certificate check
+
+Before a live release, compare the **App signing key** SHA-256 fingerprint in
+Google Play Console (Protected with Play → Play app signing) with
+`public/.well-known/assetlinks.json`. The upload key is not a substitute for the
+Play signing key. Both `https://shotnode.pro/.well-known/assetlinks.json` and
+`https://www.shotnode.pro/.well-known/assetlinks.json` must serve that JSON with
+HTTP 200 and no redirect. After publishing a changed file, use Play Console's
+Deep links → Recheck verification for both domains and confirm the `/l/` and
+`/r/` links are working.
+
 ### SEO render service (GCP)
 
 `/blog*`, `/l/:publicId`, `/l/:publicId/poster`, `/sitemap.xml`, and

@@ -133,5 +133,10 @@ if [[ "${blog_ready}" -ne 1 ]]; then
 fi
 curl -fsS --noproxy '*' --resolve shotnode.pro:443:127.0.0.1 https://shotnode.pro/api/v1/health >/dev/null
 curl -fsS --noproxy '*' --resolve shotnode.pro:443:127.0.0.1 -A 'Mozilla/5.0 (Linux; Android 14)' https://shotnode.pro/l/deploycheck1 | grep -q 'play.google.com'
+for host in shotnode.pro www.shotnode.pro; do
+  curl -fsS --noproxy '*' --resolve "${host}:443:127.0.0.1" \
+    "https://${host}/.well-known/assetlinks.json" | \
+    cmp - "${SITE_ROOT}/dist/.well-known/assetlinks.json"
+done
 echo "Live web release installed. Backup: ${BACKUP}"
 REMOTE
