@@ -16,6 +16,7 @@ import { ArticleBody, ShareLinks, Toc } from "../../components/blog/Article";
 import { BlogBreadcrumb, BlogCta, RelatedPosts, useBlogMeta } from "../../components/blog/Related";
 import NotFoundPage from "../NotFoundPage";
 import { findLaunchPost, launchPosts } from "../../data/launchPosts.js";
+import { isEmbedded } from "../../lib/embed";
 
 function PostView({ post, related, preview }: { post: BlogPost; related: BlogPostSummary[]; preview: boolean }) {
   const location = useLocation();
@@ -30,7 +31,9 @@ function PostView({ post, related, preview }: { post: BlogPost; related: BlogPos
   useEffect(() => {
     if (preview || post.id.startsWith("launch-") || sentRef.current) return;
     sentRef.current = true;
-    sendView(post.slug, document.referrer || undefined);
+    // Embedded reads are tagged source=app and do not send a referrer (the WebView's is not meaningful).
+    const embedded = isEmbedded();
+    sendView(post.slug, embedded ? undefined : document.referrer || undefined, embedded ? "app" : undefined);
   }, [preview, post.slug]);
   return (
     <div className="blog-page container">

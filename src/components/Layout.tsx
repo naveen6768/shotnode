@@ -4,8 +4,17 @@ import Header from "./Header";
 import Brand from "./Brand";
 import ScrollToTop from "./ScrollToTop";
 import { useBlogAvailability } from "../lib/useBlogAvailability";
+import { isEmbedded } from "../lib/embed";
 
-export default function Layout() {
+function mainClassFor(pathname: string): string {
+  return pathname === "/" || pathname === "/about" ? "" : pathname.startsWith("/blog") ? "blog-main" : "document-page";
+}
+
+/**
+ * Site chrome for the marketing site. Split from `Layout` so the blog-availability
+ * hook (a network call) never runs in embed mode.
+ */
+function SiteLayout() {
   const { pathname } = useLocation();
   const blogAvailable = useBlogAvailability();
   return (
@@ -15,12 +24,7 @@ export default function Layout() {
       </a>
       <ScrollToTop />
       <Header />
-      <main
-        id="main-content"
-        className={
-          pathname === "/" || pathname === "/about" ? "" : pathname.startsWith("/blog") ? "blog-main" : "document-page"
-        }
-      >
+      <main id="main-content" className={mainClassFor(pathname)}>
         <Outlet />
       </main>
       <footer className="site-footer">
@@ -67,4 +71,21 @@ export default function Layout() {
       </footer>
     </div>
   );
+}
+
+/** Embed mode: page content only, with safe-area padding. No header, footer, skip link or banners. */
+function EmbedLayout() {
+  const { pathname } = useLocation();
+  return (
+    <div className="site-shell embed-shell">
+      <ScrollToTop />
+      <main id="main-content" className={mainClassFor(pathname)}>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+export default function Layout() {
+  return isEmbedded() ? <EmbedLayout /> : <SiteLayout />;
 }

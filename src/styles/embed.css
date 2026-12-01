@@ -1,0 +1,100 @@
+/*
+ * Embed mode (in-app WebView). Applied when <html data-embed="1"> is set by the
+ * boot script in index.html or by applyEmbedMarker() in src/lib/embed.ts.
+ */
+:root[data-embed="1"] {
+  --paper: #faf9f6;
+  --ink: #252622;
+  --muted: #72736c;
+  --line: #e3e2dc;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-embed="1"] {
+    --paper: #161714;
+    --ink: #ecebe6;
+    --muted: #a3a49b;
+    --line: #34362f;
+    color-scheme: dark;
+  }
+}
+
+:root[data-embed="1"][data-theme="dark"] {
+  --paper: #161714;
+  --ink: #ecebe6;
+  --muted: #a3a49b;
+  --line: #34362f;
+  color-scheme: dark;
+}
+
+:root[data-embed="1"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Site chrome is not rendered in embed mode; hide it too in case a stale class or boot race leaves it in the DOM. */
+:root[data-embed="1"] .skip-link,
+:root[data-embed="1"] .site-header,
+:root[data-embed="1"] .site-footer,
+:root[data-embed="1"] .blog-share,
+:root[data-embed="1"] .blog-cta,
+:root[data-embed="1"] .app-download,
+:root[data-embed="1"] .blog-toc {
+  display: none !important;
+}
+
+/* Safe-area padding keeps content clear of notches, status bar and gesture bar. */
+.embed-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.embed-shell main {
+  min-width: 0;
+}
+
+:root[data-embed="1"] .blog-page {
+  max-width: 100%;
+  padding-block: 16px 40px;
+}
+
+/* Nothing in the article may push the page sideways at 360px. */
+:root[data-embed="1"] .blog-article,
+:root[data-embed="1"] .blog-page img,
+:root[data-embed="1"] .blog-page video,
+:root[data-embed="1"] .blog-page iframe {
+  max-width: 100%;
+}
+
+:root[data-embed="1"] .blog-article {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+:root[data-embed="1"] .blog-article img,
+:root[data-embed="1"] .blog-page img {
+  height: auto;
+}
+
+:root[data-embed="1"] .blog-article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:root[data-embed="1"] .blog-article pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

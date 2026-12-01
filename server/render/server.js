@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import { loadConfig } from "./config.js";
 import { findLaunchPost, launchPosts, launchSummaries } from "../../src/data/launchPosts.js";
 import { createCache } from "./cache.js";
-import { escapeHtml, splitTemplate, stripStaticSeo, TITLE_RE } from "./html.js";
+import { embedBootHash, escapeHtml, splitTemplate, stripStaticSeo, TITLE_RE } from "./html.js";
 import {
   FETCH_TIMEOUT_MS,
   articleMarkup,
@@ -57,8 +57,16 @@ function cspFor(scriptHashes) {
  * the sha256 (base64) of any additional inline script placed in headExtra, so
  * the CSP allows exactly those bytes and nothing else.
  */
+/** Memoized per shell string: the boot-script hash is fixed for a deployed build. */
+let bootHashCache = { shell: null, hash: null };
+function bootHashFor(shell) {
+  if (bootHashCache.shell !== shell) bootHashCache = { shell, hash: embedBootHash(shell) };
+  return bootHashCache.hash;
+}
+
 export function buildPage({ shell, parts, baseHead, title, headExtra, rootHtml, islandPath, islandKind, islandData, extraHeaders = {}, extraScriptHashes = [] }) {
   const headEnd = shell.indexOf("</head>");
+  const bootHash = bootHashFor(shell);
   const head = baseHead.replace(TITLE_RE, `<title>${escapeHtml(title)}</title>`) + "\n" + headExtra;
   const { script, hash } = islandScript(islandPath, islandKind, islandData);
   const html =
@@ -67,7 +75,7 @@ export function buildPage({ shell, parts, baseHead, title, headExtra, rootHtml, 
     rootHtml +
     script +
     shell.slice(parts.rootCloseStart);
-  return { html, hash, headers: { "content-security-policy": cspFor([hash, ...extraScriptHashes]), ...extraHeaders } };
+  return { html, hash, headers: { "content-security-policy": cspFor([hash, ...(bootHash ? [bootHash] : []), ...extraScriptHashes]), ...extraHeaders } };
 }
 
 export function startServer({ port, backendOrigin, siteOrigin, distDir, shellOverride = null, fetchImpl = fetch } = {}) {

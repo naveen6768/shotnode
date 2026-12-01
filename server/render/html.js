@@ -54,6 +54,20 @@ export function splitTemplate(shell) {
   };
 }
 
+/** Inline embed boot script in index.html (`<script id="shotnode-embed-boot">`). */
+export const EMBED_BOOT_RE = /<script id="shotnode-embed-boot">([\s\S]*?)<\/script>/;
+
+/**
+ * CSP sha256 (base64) of the shell's embed boot script, or null when the shell has none.
+ * Hashes the exact text between the tags, as the browser does. Served HTML never varies
+ * by embed mode; this only lets the static boot script run under the render CSP.
+ */
+export function embedBootHash(shell) {
+  const match = EMBED_BOOT_RE.exec(shell);
+  if (!match) return null;
+  return createHash("sha256").update(match[1], "utf8").digest("base64");
+}
+
 /** Remove the shell's static SEO tags (replaced per route). Missing tags are fine. */
 export function stripStaticSeo(head) {
   return head

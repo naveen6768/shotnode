@@ -3,6 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Warm the API connection (blog views, blog lists). Build-time value from VITE_SHOTNODE_API_BASE. -->
+    <link rel="preconnect" href="%VITE_SHOTNODE_API_BASE%" crossorigin />
+    <!-- Embed mode (in-app WebView). Mirrors src/lib/embed.ts resolveEmbed(); keep both in sync. -->
+    <script id="shotnode-embed-boot">
+      (function () {
+        try {
+          var KEY = "shotnode_embed";
+          var stored = null;
+          try { stored = sessionStorage.getItem(KEY); } catch (e) {}
+          var requested = /(?:^|[?&])embed=1(?:&|$)/.test(location.search) || /ShotNodeApp/.test(navigator.userAgent || "");
+          if (requested) { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+          if (requested || stored === "1") {
+            document.documentElement.setAttribute("data-embed", "1");
+            var vp = document.querySelector('meta[name="viewport"]');
+            if (vp && vp.content.indexOf("viewport-fit") < 0) vp.content += ", viewport-fit=cover";
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="ShotNode is an AI video editing app for Android. Turn clips from your camera roll into stories worth sharing, right from your phone."

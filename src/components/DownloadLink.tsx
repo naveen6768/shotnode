@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, Smartphone } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
+import { isEmbedded } from "../lib/embed";
 
 const PLAY_STORE_PACKAGE_URL = "https://play.google.com/store/apps/details?id=com.shotnode.app";
 
@@ -32,6 +33,8 @@ export default function DownloadLink({
   /** Labels this placement in the install referrer and in the click_play_store event. */
   campaign?: string;
 }) {
+  // Inside the app the reader already has the app; Play Store CTAs are hidden in embed mode.
+  if (isEmbedded()) return null;
   const name = playCampaignName(campaign);
   return (
     <a

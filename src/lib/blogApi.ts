@@ -245,8 +245,13 @@ export function getPreview(token: string, signal?: AbortSignal): Promise<BlogPos
 }
 
 /** View beacon: sendBeacon first, fetch-keepalive fallback. Never throws. */
-export function sendView(slug: string, referrer?: string): void {
-  const url = apiUrl(`/api/v1/blog/posts/${encodeURIComponent(slug)}/view`);
+/**
+ * View beacon. `source: "app"` rides on the query string, not the JSON body: the
+ * backend body model forbids unknown fields, so a body key would reject the beacon.
+ */
+export function sendView(slug: string, referrer?: string, source?: "app"): void {
+  const query = source ? `?source=${encodeURIComponent(source)}` : "";
+  const url = apiUrl(`/api/v1/blog/posts/${encodeURIComponent(slug)}/view${query}`);
   const body = JSON.stringify(referrer ? { referrer } : {});
   try {
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {

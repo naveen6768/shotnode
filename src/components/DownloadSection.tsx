@@ -1,7 +1,9 @@
 import { Smartphone, Camera, Sparkles, Share2 } from "lucide-react";
 import DownloadLink from "./DownloadLink";
+import { isEmbedded } from "../lib/embed";
 
 export default function DownloadSection() {
+  if (isEmbedded()) return null;
   return (
     <section className="app-download section-space" id="download-section">
       <div className="container download-grid">

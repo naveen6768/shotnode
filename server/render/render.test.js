@@ -479,3 +479,17 @@ test("buildPage assembles shell + CSP", async () => {
   assert.ok(html.includes("__SHOTNODE_BLOG__"));
   assert.ok((headers["content-security-policy"] ?? "").includes(`'sha256-${hash}'`));
 });
+
+test("embed boot script hash is allowed by the CSP and is stable across query strings", () => {
+  const bootBody = "\n(function () { document.documentElement.setAttribute('data-embed', '1'); })();\n";
+  const shell = SHELL.replace("</head>", `<script id="shotnode-embed-boot">${bootBody}</script>\n</head>`);
+  const p = splitTemplate(shell);
+  const baseHead = stripStaticSeo(shell.slice(0, shell.indexOf("</head>")));
+  const expected = createHash("sha256").update(bootBody, "utf8").digest("base64");
+  const out = buildPage({ shell, parts: p, baseHead, title: "T", headExtra: "", rootHtml: "", islandPath: "/blog", islandKind: "index", islandData: {} });
+  assert.ok(out.html.includes(`<script id="shotnode-embed-boot">${bootBody}</script>`));
+  assert.ok((out.headers["content-security-policy"]).includes(`'sha256-${expected}'`));
+  // Embed mode is client-side only: the same route output is served for any query string.
+  const again = buildPage({ shell, parts: p, baseHead, title: "T", headExtra: "", rootHtml: "", islandPath: "/blog", islandKind: "index", islandData: {} });
+  assert.equal(again.html, out.html);
+});

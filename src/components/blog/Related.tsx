@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import DownloadLink from "../DownloadLink";
 import type { BlogPostSummary } from "../../lib/blogApi";
 import { PostCard } from "./PostCard";
+import { isEmbedded } from "../../lib/embed";
 
 /** Related-posts rail at the bottom of a post. */
 export function RelatedPosts({ posts }: { posts: BlogPostSummary[] }) {
@@ -21,6 +22,7 @@ export function RelatedPosts({ posts }: { posts: BlogPostSummary[] }) {
 
 /** Call to action pointing at the Play Store via the shared DownloadLink. */
 export function BlogCta() {
+  if (isEmbedded()) return null;
   return (
     <section className="blog-cta">
       <div>
