@@ -13,6 +13,7 @@ export default function Header() {
   const links = [
     { label: "Product", to: "/#features-section" },
     { label: "How it works", to: "/#tools-section" },
+    { label: "Studio", to: "/studio" },
     { label: "Get the app", to: "/#download-section" },
     ...(blogAvailable ? [{ label: "Blog", to: "/blog" }] : []),
     { label: "Our story", to: "/about" },

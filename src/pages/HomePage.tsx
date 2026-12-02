@@ -19,6 +19,7 @@ import DownloadSection from "../components/DownloadSection";
 import DownloadLink from "../components/DownloadLink";
 import FAQAccordion from "../components/FAQAccordion";
 import Affiliations from "../components/Affiliations";
+import { Link } from "react-router-dom";
 
 export default function HomePage() {
   return (
@@ -337,6 +338,12 @@ export default function HomePage() {
             Create on your phone
           </DownloadLink>
         </div>
+      </section>
+      <section className="container studio-end section-space">
+        <span className="eyebrow">SHOTNODE STUDIO / FOR BUILDERS</span>
+        <h2>Your ideas have<br />another way to <em>move.</em></h2>
+        <p>Build editable video projects with the command line, or connect ShotNode to your AI assistant with MCP.</p>
+        <Link className="button button-dark" to="/studio">Explore ShotNode Studio</Link>
       </section>
       <DownloadSection />
       <FAQAccordion />

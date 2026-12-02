@@ -12,8 +12,9 @@ Current assets (downloaded October 26, 2026):
   The same card identifies ShotNode's DPIIT recognition; DPIIT is not presented
   as a separate commercial sponsor.
 - `claude.png`: Claude icon from [Claude](https://claude.com/apple-touch-icon.png).
-- `google-cloud.svg`: Google Cloud logo served by
-  [Google Cloud](https://www.gstatic.com/cgc/google-cloud-logo-fullcolor.svg).
+- `startinup.png`: StartinUP logo from the [official StartinUP site](https://startinup.up.gov.in/wp-content/themes/blankslate/assets/img/logo2.png).
+- `sarvam-wordmark.svg`: Sarvam wordmark served by
+  [Sarvam](https://assets.sarvam.ai/assets/brand/logos/sarvam-wordmark-black.svg).
 
 Keep the underlying program acceptance and logo-use approvals with the company's
 brand records. Do not add an affiliation to the public list before it is verified.
