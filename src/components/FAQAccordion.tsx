@@ -7,7 +7,7 @@ const items = [
   ],
   [
     "Where can I use it?",
-    "ShotNode is currently available as an Android mobile app. Download it from Google Play to edit your own footage on your phone. This website introduces the app; it is not an online editor.",
+    "ShotNode is available as an Android app. ShotNode Studio also offers local command-line and MCP tools for building video projects. This website is not an online editor.",
   ],
   [
     "Do I need editing experience?",

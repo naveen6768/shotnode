@@ -9,6 +9,14 @@ export const affiliations = [
     className: "affiliation-logo-startup",
   },
   {
+    name: "StartinUP",
+    relationship: "Uttar Pradesh startup program participant",
+    logo: "/supporters/startinup.png",
+    logoAlt: "StartinUP logo",
+    href: "https://startinup.up.gov.in/",
+    className: "affiliation-logo-startinup",
+  },
+  {
     name: "Claude for Startups",
     relationship: "Startup program participant",
     logo: "/supporters/claude.png",
@@ -17,11 +25,11 @@ export const affiliations = [
     className: "affiliation-logo-claude",
   },
   {
-    name: "Google for Startups Cloud Program",
-    relationship: "Cloud program participant",
-    logo: "/supporters/google-cloud.svg",
-    logoAlt: "Google Cloud logo",
-    href: "https://cloud.google.com/startup",
-    className: "affiliation-logo-google",
+    name: "Sarvam Startup Program",
+    relationship: "Startup program participant",
+    logo: "/supporters/sarvam-wordmark.svg",
+    logoAlt: "Sarvam logo",
+    href: "https://www.sarvam.ai/startup-program",
+    className: "affiliation-logo-sarvam",
   },
 ] as const;
